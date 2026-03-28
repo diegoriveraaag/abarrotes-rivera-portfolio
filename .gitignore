@@ -1,0 +1,11 @@
+backend/node_modules/
+mobile-app/node_modules/
+mobile-app/.expo/
+backend/abarrotes.db
+backend/abarrotes.db-wal
+backend/abarrotes.db-shm
+.env
+.env.*
+.idea/
+.vscode/*.log
+.DS_Store

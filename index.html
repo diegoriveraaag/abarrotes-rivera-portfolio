@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Abarrotes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20260315-11" />
+  </head>
+  <body>
+    <section id="login-screen" class="auth-shell" aria-label="Inicio de sesión">
+      <div class="auth-card">
+        <img
+          src="logo-abarrotes-rivera.png"
+          alt="Logo Abarrotes Rivera"
+          class="auth-logo"
+        />
+        <h1>Acceso Abarrotes</h1>
+        <p>Inicia sesión para administrar inventario y ventas.</p>
+        <form id="login-form" class="form-grid">
+          <label>
+            Usuario
+            <input id="login-username" required placeholder="admin" />
+          </label>
+          <label>
+            Contraseña
+            <input
+              id="login-password"
+              type="password"
+              required
+              placeholder="••••••••"
+            />
+          </label>
+          <button id="login-submit" type="button" class="btn-primary">
+            Entrar
+          </button>
+        </form>
+        <p class="auth-hint">Usuario demo: admin · Contraseña demo: admin123</p>
+      </div>
+    </section>
+
+    <div id="dashboard-app" class="app" hidden>
+      <header class="topbar">
+        <div class="topbar-row">
+          <div class="brand-wrap">
+            <img
+              src="logo-abarrotes-rivera.png"
+              alt="Logo Abarrotes Rivera"
+              class="topbar-logo"
+            />
+            <div>
+              <h1>Administración de Tienda de Abarrotes</h1>
+              <p>Control de inventario y ventas diarias</p>
+            </div>
+          </div>
+          <div class="topbar-actions">
+            <button id="refresh-state" type="button" class="btn-topbar">
+              Sincronizar ahora
+            </button>
+            <button id="logout-button" type="button" class="btn-topbar">
+              Cerrar sesión
+            </button>
+          </div>
+        </div>
+        <p id="sync-status" class="sync-badge sync-badge-pending">
+          Conectando con backend...
+        </p>
+      </header>
+
+      <section
+        id="welcome-splash"
+        class="panel panel-wide welcome-splash fade-target"
+        hidden
+      >
+        <h3>BIENVENIDOS</h3>
+        <p>SISTEMA DE ADMINISTRACIÓN ABARROTES RIVERA</p>
+        <img
+          src="logo-abarrotes-rivera.png"
+          alt="Logo Abarrotes Rivera"
+          class="welcome-logo"
+        />
+      </section>
+
+      <nav
+        id="modules-nav"
+        class="dashboard-nav fade-target"
+        aria-label="Navegación principal"
+        hidden
+      >
+        <button type="button" class="nav-pill" data-view="product">
+          Agregar producto
+        </button>
+        <button type="button" class="nav-pill" data-view="sale">
+          Registrar venta
+        </button>
+        <button type="button" class="nav-pill" data-view="inventory">
+          Inventario
+        </button>
+        <button type="button" class="nav-pill" data-view="movements">
+          Movimientos
+        </button>
+      </nav>
+
+      <main
+        id="workspace-layout"
+        class="layout layout-single fade-target"
+        hidden
+      >
+        <section id="panel-product" class="panel" hidden>
+          <h3>Agregar / Actualizar producto</h3>
+          <form id="product-form" class="form-grid">
+            <label>
+              Nombre
+              <input
+                id="name"
+                required
+                placeholder="Ej. Frijol 1kg"
+                list="products-suggestions"
+                autocomplete="off"
+              />
+            </label>
+            <label>
+              Categoría
+              <select id="category" required>
+                <option value="" disabled selected>
+                  Selecciona una categoría
+                </option>
+
+                <optgroup label="Despensa básica">
+                  <option>Granos y semillas</option>
+                  <option>Arroz y pastas</option>
+                  <option>Harinas</option>
+                  <option>Aceites y vinagres</option>
+                  <option>Sal, azúcar y endulzantes</option>
+                  <option>Conservas y enlatados</option>
+                  <option>Salsas y aderezos</option>
+                  <option>Especias y condimentos</option>
+                </optgroup>
+
+                <optgroup label="Botanas y dulces">
+                  <option>Dulces y chocolates</option>
+                  <option>Galletas</option>
+                  <option>Frituras y botanas</option>
+                  <option>Chicles y caramelos</option>
+                </optgroup>
+
+                <optgroup label="Bebidas">
+                  <option>Refrescos</option>
+                  <option>Jugos y néctares</option>
+                  <option>Agua embotellada</option>
+                  <option>Café y té</option>
+                  <option>Bebidas en polvo</option>
+                </optgroup>
+
+                <optgroup label="Lácteos y perecederos">
+                  <option>Lácteos</option>
+                  <option>Huevo</option>
+                  <option>Pan de caja y bollería</option>
+                  <option>Embutidos y carnes frías</option>
+                </optgroup>
+
+                <optgroup label="Limpieza del hogar">
+                  <option>Detergentes y jabones</option>
+                  <option>Suavizantes y blanqueadores</option>
+                  <option>Limpiadores multiusos</option>
+                  <option>Papel higiénico y servilletas</option>
+                  <option>Bolsas y desechables</option>
+                </optgroup>
+
+                <optgroup label="Higiene personal">
+                  <option>Jabón corporal</option>
+                  <option>Shampoo y cuidado capilar</option>
+                  <option>Pasta dental y cepillos</option>
+                  <option>Desodorantes</option>
+                  <option>Pañales y toallas femeninas</option>
+                </optgroup>
+
+                <optgroup label="Mascotas">
+                  <option>Alimento para perro</option>
+                  <option>Alimento para gato</option>
+                  <option>Accesorios para mascotas</option>
+                </optgroup>
+
+                <optgroup label="Otros">
+                  <option>Desechables para fiesta</option>
+                  <option>Varios</option>
+                </optgroup>
+              </select>
+            </label>
+            <label>
+              Precio
+              <input id="price" type="number" min="0" step="0.01" required />
+            </label>
+            <label>
+              Stock
+              <input id="stock" type="number" min="0" step="1" required />
+            </label>
+            <button type="submit" class="btn-primary">Guardar producto</button>
+          </form>
+        </section>
+
+        <section id="panel-sale" class="panel" hidden>
+          <h3>Registrar venta</h3>
+          <form id="sale-form" class="form-grid">
+            <label>
+              Producto
+              <select id="sale-product" required></select>
+            </label>
+            <label>
+              Cantidad
+              <input id="sale-qty" type="number" min="1" step="1" required />
+            </label>
+            <button type="submit" class="btn-primary">Registrar venta</button>
+          </form>
+        </section>
+
+        <section id="panel-inventory" class="panel panel-wide" hidden>
+          <div class="panel-header">
+            <h3>Inventario</h3>
+            <input
+              id="search"
+              placeholder="Buscar producto..."
+              list="products-suggestions"
+              autocomplete="off"
+            />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Categoría</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="panel-movements" class="panel panel-wide" hidden>
+          <div class="panel-header movement-header">
+            <h3>Movimientos recientes</h3>
+            <button id="clear-movements" type="button" class="btn-danger">
+              Borrar todos
+            </button>
+          </div>
+          <ul id="movements" class="movements"></ul>
+        </section>
+      </main>
+
+      <datalist id="products-suggestions"></datalist>
+    </div>
+
+    <script src="app.js?v=20260315-11"></script>
+  </body>
+</html>
